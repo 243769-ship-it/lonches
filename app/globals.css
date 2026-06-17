@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0F0E0B;
+  --surface: #1A1915;
+  --surface-2: #242219;
+  --border: #2E2C24;
+  --yellow: #F5C842;
+  --yellow-dim: #C9A32E;
+  --green: #4CAF72;
+  --red: #E05252;
+  --orange: #E07A30;
+  --text: #F2EFE7;
+  --text-muted: #8A8676;
+  --text-dim: #5A5848;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
 }
+
+/* Ticket card border effect */
+.ticket-border {
+  border: 1.5px dashed var(--border);
+  position: relative;
+}
+.ticket-border::before,
+.ticket-border::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ticket-border::before { left: -9px; }
+.ticket-border::after  { right: -9px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
